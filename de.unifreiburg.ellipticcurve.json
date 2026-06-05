@@ -1,7 +1,7 @@
 {
     "app-id": "de.unifreiburg.ellipticcurve",
     "runtime": "org.kde.Platform",
-    "runtime-version": "6.9",
+    "runtime-version": "6.10",
     "sdk": "org.kde.Sdk",
     "command": "ellipticcurve",
     "finish-args": [
@@ -11,16 +11,21 @@
         "--socket=wayland",
         "--talk-name=org.freedesktop.Notifications"
     ],
+    "cleanup": [
+        "/share/man"
+    ],
     "modules": [
         {
             "name": "ellipticcurve",
             "buildsystem": "cmake-ninja",
-            "config-opts": ["-DCMAKE_BUILD_TYPE=RelWithDebInfo"],
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+            ],
             "sources": [
                 {
-		    "type": "git",
+                    "type": "git",
                     "url": "https://gitlab.com/kebekus/ellipticcurve.git",
-		    "commit": "423e0126eec6a999f785ef6bc54f160205111134"
+                    "commit": "423e0126eec6a999f785ef6bc54f160205111134"
                 }
             ]
         }
